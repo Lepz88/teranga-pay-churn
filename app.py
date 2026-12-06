@@ -26,7 +26,8 @@ def load_data():
     for col in ["date_recrutement", "derniere_transaction"]:
         if col in df.columns:
             df[col] = pd.to_datetime(df[col], errors="coerce")
-            mapping_regions = {
+
+    mapping_regions = {
         "dakar": "Dakar",
         "diourbel": "Diourbel",
         "fatick": "Fatick",
@@ -126,8 +127,8 @@ with tab1:
             )
         )
         mil_df["taux_churn_pct"] = (
-    mil_df["churns"].astype(float) / mil_df["actives"].astype(float) * 100
-).round(1)
+            mil_df["churns"].astype(float) / mil_df["actives"].astype(float) * 100
+        ).round(1)
         fig_mil = px.bar(
             mil_df,
             x="milieu",
@@ -172,7 +173,9 @@ with tab1:
             vol_perdu_m=("volume_mensuel_fcfa", lambda s: s[df_actifs_ou_churn.loc[s.index, "statut"] == "3. Churn"].sum() / 1e6),
         )
     )
-    reg_df["taux_churn_pct"] = (reg_df["churns"] / reg_df["actives"] * 100).round(1)
+    reg_df["taux_churn_pct"] = (
+        reg_df["churns"].astype(float) / reg_df["actives"].astype(float) * 100
+    ).round(1)
     reg_df = reg_df.sort_values("taux_churn_pct", ascending=True)
 
     fig_reg = px.bar(
@@ -205,7 +208,9 @@ with tab2:
         )
         .sort_values("classe_ruptures")
     )
-    rup_df["taux_churn_pct"] = (rup_df["churns"] / rup_df["actives"] * 100).round(1)
+    rup_df["taux_churn_pct"] = (
+        rup_df["churns"].astype(float) / rup_df["actives"].astype(float) * 100
+    ).round(1)
 
     c_l, c_r = st.columns(2)
     with c_l:

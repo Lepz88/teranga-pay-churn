@@ -3,6 +3,10 @@ data/raw/*.csv
 __pycache__/
 .venv/
 *.pbix.bak
+transactions.csv
+transactions.csv.gz
+__pycache__/
+.envg
 
 # Notes personnelles de préparation (ne pas publier)
 docs/preparation_entretien.md

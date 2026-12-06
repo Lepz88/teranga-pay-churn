@@ -125,7 +125,9 @@ with tab1:
                 churns=("statut", lambda s: (s == "3. Churn").sum()),
             )
         )
-        mil_df["taux_churn_pct"] = (mil_df["churns"] / mil_df["actives"] * 100).round(1)
+        mil_df["taux_churn_pct"] = (
+    mil_df["churns"].astype(float) / mil_df["actives"].astype(float) * 100
+).round(1)
         fig_mil = px.bar(
             mil_df,
             x="milieu",
